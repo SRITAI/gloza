@@ -1,0 +1,292 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --color-glowza-yellow: #ffec00;
+  --color-glowza-yellow-hover: #f5df00;
+  --color-glowza-ink: #0f0f0f;
+  --color-glowza-green: #1ab53a;
+  --color-glowza-surface: #f5f5f5;
+  --color-glowza-border: #e8e8e8;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #0f0f0f;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+/* Hide horizontal scrollbar for Urban Company style carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* =====================================================================
+   URBAN COMPANY-INSPIRED GLOWZA OPENING SPLASH ANIMATION
+   Black stage -> Yellow rounded square -> Morph circle -> Radar Pin Drop
+   -> Locality text slide-up -> Pin flies to top-left header -> Fade reveal
+   ===================================================================== */
+@keyframes gzSquareLifecycle {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.84);
+    border-radius: 18%;
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    border-radius: 14%;
+  }
+  52% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.97);
+    border-radius: 14%;
+  }
+  84% {
+    opacity: 0.92;
+    transform: translate(-50%, -155%) scale(0.36);
+    border-radius: 50%;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -185%) scale(0.24);
+    border-radius: 50%;
+  }
+}
+
+@keyframes gzGlyphFade {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  52% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  70% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+}
+
+@keyframes gzWordmarkFlash {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+    letter-spacing: 0.14em;
+  }
+  24% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+    letter-spacing: 0.08em;
+  }
+  65% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -10px);
+  }
+}
+
+@keyframes gzPinDrop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -150px) scale(0.88);
+  }
+  58% {
+    opacity: 1;
+    transform: translate(-50%, -62%) scale(1.06, 0.92);
+  }
+  78% {
+    opacity: 1;
+    transform: translate(-50%, -84%) scale(0.97, 1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -74%) scale(1);
+  }
+}
+
+@keyframes gzGroundDot {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.25);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes gzRingPulse {
+  0% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.8);
+  }
+}
+
+@keyframes gzTextReveal {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 26px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes gzShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes gzEtaPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+.gz-square-anim {
+  animation: gzSquareLifecycle 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.gz-glyph-anim {
+  animation: gzGlyphFade 0.65s ease-out forwards;
+}
+
+.gz-wordmark-anim {
+  animation: gzWordmarkFlash 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.gz-pin-drop {
+  animation: gzPinDrop 0.46s cubic-bezier(0.22, 1, 0.36, 1) 0.66s both;
+}
+
+.gz-dot-pop {
+  animation: gzGroundDot 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.8s both;
+}
+
+.gz-ring-1 {
+  animation: gzRingPulse 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.82s infinite;
+}
+
+.gz-ring-2 {
+  animation: gzRingPulse 1.1s cubic-bezier(0.16, 1, 0.3, 1) 1.32s infinite;
+}
+
+.gz-text-slide {
+  animation: gzTextReveal 0.48s cubic-bezier(0.22, 1, 0.36, 1) 1.1s both;
+}
+
+.gz-eta-dot {
+  animation: gzEtaPulse 1.8s ease-in-out infinite;
+}
+
+.gz-skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: #f0f0f0;
+}
+.gz-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+  animation: gzShimmer 1.35s infinite;
+}
+
+.hero-solar-backdrop {
+  background:
+    radial-gradient(900px 440px at 78% 12%, rgba(255, 236, 0, 0.14), rgba(255, 236, 0, 0) 68%),
+    radial-gradient(760px 420px at 14% 28%, rgba(255, 241, 118, 0.12), rgba(255, 255, 255, 0) 65%),
+    linear-gradient(180deg, #fafaf7 0%, #ffffff 100%);
+}
+
+/* Liquid Glass Floating Dock */
+.gz-glass-dock {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.52) 0%,
+    rgba(255, 255, 255, 0.28) 100%
+  );
+  -webkit-backdrop-filter: blur(26px) saturate(190%);
+  backdrop-filter: blur(26px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.38),
+    inset 0 0 18px rgba(255, 255, 255, 0.24),
+    0 16px 42px rgba(15, 15, 15, 0.14),
+    0 2px 8px rgba(15, 15, 15, 0.06);
+}
+
+.gz-glass-dock-dark {
+  background: linear-gradient(
+    180deg,
+    rgba(28, 28, 30, 0.58) 0%,
+    rgba(16, 16, 18, 0.44) 100%
+  );
+  -webkit-backdrop-filter: blur(26px) saturate(190%);
+  backdrop-filter: blur(26px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 18px 46px rgba(0, 0, 0, 0.45);
+}
+
+.gz-glass-active-pill {
+  background: linear-gradient(
+    180deg,
+    rgba(28, 28, 28, 0.9) 0%,
+    rgba(10, 10, 10, 0.94) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(255, 236, 0, 0.14),
+    0 6px 18px rgba(15, 15, 15, 0.26);
+}
