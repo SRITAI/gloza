@@ -13,12 +13,12 @@ const DOCK_ITEMS: {
   icon: React.ReactNode;
   dot?: boolean;
 }[] = [
-  { id: 'home', label: 'Glowza', icon: <Home className="h-[19px] w-[19px]" /> },
-  { id: 'wash', label: 'Wash', icon: <Droplets className="h-[19px] w-[19px]" />, dot: true },
-  { id: 'amc', label: 'AMC', icon: <ShieldCheck className="h-[19px] w-[19px]" /> },
-  { id: 'coatings', label: 'Coatings', icon: <Sparkles className="h-[19px] w-[19px]" /> },
-  { id: 'birds', label: 'Birds', icon: <Bird className="h-[19px] w-[19px]" /> },
-  { id: 'repair', label: 'Audit', icon: <Wrench className="h-[19px] w-[19px]" /> },
+  { id: 'home', label: 'Glowza', icon: <Home className="h-[18px] w-[18px] sm:h-[19px] sm:w-[19px]" /> },
+  { id: 'wash', label: 'Wash', icon: <Droplets className="h-[18px] w-[18px] sm:h-[19px] sm:w-[19px]" />, dot: true },
+  { id: 'amc', label: 'AMC', icon: <ShieldCheck className="h-[18px] w-[18px] sm:h-[19px] sm:w-[19px]" /> },
+  { id: 'coatings', label: 'Coatings', icon: <Sparkles className="h-[18px] w-[18px] sm:h-[19px] sm:w-[19px]" /> },
+  { id: 'birds', label: 'Birds', icon: <Bird className="h-[18px] w-[18px] sm:h-[19px] sm:w-[19px]" /> },
+  { id: 'repair', label: 'Audit', icon: <Wrench className="h-[18px] w-[18px] sm:h-[19px] sm:w-[19px]" /> },
 ];
 
 export function BottomDock({ activeTab, isDark = false, onSelectTab }: BottomDockProps) {
@@ -28,60 +28,70 @@ export function BottomDock({ activeTab, isDark = false, onSelectTab }: BottomDoc
   );
 
   return (
-    <nav
-      aria-label="Quick category navigation"
-      className={`fixed bottom-4 left-1/2 z-40 w-[calc(100%-24px)] max-w-[548px] -translate-x-1/2 overflow-hidden rounded-full p-1.5 transition-colors duration-300 ${
-        isDark ? 'gz-glass-dock-dark' : 'gz-glass-dock'
-      }`}
+    /* Outer full-width anchor avoids transform-based fixed clipping on mobile WebViews & gesture bars */
+    <div
+      className="pointer-events-none fixed inset-x-0 z-40 flex justify-center px-3 sm:px-4"
+      style={{
+        bottom: 'max(22px, calc(env(safe-area-inset-bottom, 0px) + 16px))',
+      }}
     >
-      {/* Top specular glass reflection line */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-6 top-0 h-[42%] rounded-b-full bg-gradient-to-b from-white/55 to-transparent opacity-65"
-      />
-
-      <div className="relative grid grid-cols-6">
-        {/* Sliding Liquid Glass Active Capsule */}
+      <nav
+        aria-label="Quick category navigation"
+        className={`pointer-events-auto relative w-full max-w-[548px] rounded-full p-1 transition-colors duration-300 sm:p-1.5 ${
+          isDark ? 'gz-glass-dock-dark' : 'gz-glass-dock'
+        }`}
+      >
+        {/* Specular glass reflection layer clipped cleanly inside its own pill */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute inset-y-0 left-0 w-1/6 rounded-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-            isDark
-              ? 'border border-[#FFEC00]/35 bg-[#FFEC00]/92 shadow-[0_6px_18px_rgba(255,236,0,0.28)]'
-              : 'gz-glass-active-pill'
-          }`}
-          style={{ transform: `translateX(${activeIdx * 100}%)` }}
-        />
+          className="pointer-events-none absolute inset-0 overflow-hidden rounded-full"
+        >
+          <div className="absolute inset-x-5 top-0 h-[44%] rounded-b-full bg-gradient-to-b from-white/55 to-transparent opacity-65" />
+        </div>
 
-        {DOCK_ITEMS.map((item) => {
-          const active = activeTab === item.id;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => onSelectTab(item.id)}
-              className={`relative z-10 flex w-full flex-col items-center justify-center gap-0.5 rounded-full py-2 transition-colors duration-200 ${
-                active
-                  ? isDark
-                    ? 'text-[#0F0F0F]'
-                    : 'text-[#FFEC00]'
-                  : isDark
-                    ? 'text-white/80 hover:bg-white/10 hover:text-white'
-                    : 'text-[#1F1F1F] hover:bg-white/45 hover:text-[#0F0F0F]'
-              }`}
-            >
-              <span className="relative">
-                {item.icon}
-                {item.dot && !active && (
-                  <span className="absolute -right-1 -top-0.5 h-2 w-2 rounded-full border border-white/80 bg-[#E11D48] shadow-sm" />
-                )}
-              </span>
-              <span className="text-[10.5px] font-bold tracking-tight drop-shadow-[0_1px_1px_rgba(255,255,255,0.25)]">
-                {item.label}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-    </nav>
+        <div className="relative grid grid-cols-6 items-center">
+          {/* Sliding Liquid Glass Active Capsule */}
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-y-0 left-0 w-1/6 rounded-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              isDark
+                ? 'border border-[#FFEC00]/35 bg-[#FFEC00]/92 shadow-[0_6px_18px_rgba(255,236,0,0.28)]'
+                : 'gz-glass-active-pill'
+            }`}
+            style={{ transform: `translateX(${activeIdx * 100}%)` }}
+          />
+
+          {DOCK_ITEMS.map((item) => {
+            const active = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onSelectTab(item.id)}
+                className={`relative z-10 flex min-w-0 w-full flex-col items-center justify-center gap-0.5 rounded-full py-1.5 transition-colors duration-200 sm:py-2 ${
+                  active
+                    ? isDark
+                      ? 'text-[#0F0F0F]'
+                      : 'text-[#FFEC00]'
+                    : isDark
+                      ? 'text-white/80 hover:bg-white/10 hover:text-white'
+                      : 'text-[#1F1F1F] hover:bg-white/45 hover:text-[#0F0F0F]'
+                }`}
+              >
+                <span className="relative shrink-0">
+                  {item.icon}
+                  {item.dot && !active && (
+                    <span className="absolute -right-1 -top-0.5 h-2 w-2 rounded-full border border-white/80 bg-[#E11D48] shadow-sm" />
+                  )}
+                </span>
+                <span className="max-w-full truncate px-0.5 text-[9.5px] font-bold leading-tight tracking-tight drop-shadow-[0_1px_1px_rgba(255,255,255,0.25)] sm:text-[10.5px]">
+                  {item.label}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </nav>
+    </div>
   );
 }

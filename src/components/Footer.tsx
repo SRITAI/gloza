@@ -15,7 +15,7 @@ export function Footer({
   onQuickSearch,
 }: FooterProps) {
   return (
-    <footer className="border-t border-[#E8E8E6] bg-[#F5F5F4] pb-28 pt-12 text-[#0F0F0F]">
+    <footer className="overflow-x-clip border-t border-[#E8E8E6] bg-[#F5F5F4] pb-36 pt-12 text-[#0F0F0F] sm:pb-28">
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-center justify-between gap-4 pb-8">
           <div className="flex items-center gap-3">
@@ -46,7 +46,7 @@ export function Footer({
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-8 border-y border-[#E3E3DF] py-9 sm:grid-cols-4">
+        <div className="grid grid-cols-1 gap-8 border-y border-[#E3E3DF] py-9 min-[400px]:grid-cols-2 sm:grid-cols-4">
           <div>
             <h3 className="text-[14px] font-extrabold text-[#0F0F0F]">Company</h3>
             <ul className="mt-3 space-y-2 text-[13.5px] text-[#545454]">
@@ -84,9 +84,9 @@ export function Footer({
                 <Phone className="h-3.5 w-3.5 shrink-0 text-[#0F0F0F]" />
                 <span>Mon–Sun · 6:00 AM – 8:00 PM</span>
               </li>
-              <li className="flex items-center gap-2">
+              <li className="flex min-w-0 items-center gap-2">
                 <Mail className="h-3.5 w-3.5 shrink-0 text-[#0F0F0F]" />
-                <span>care@glowzasolar.in</span>
+                <span className="break-all">care@glowzasolar.in</span>
               </li>
             </ul>
 

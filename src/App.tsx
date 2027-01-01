@@ -160,7 +160,7 @@ function ServiceShelf({
 
       <div
         ref={ref}
-        className="no-scrollbar -mx-4 flex snap-x gap-5 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0"
+        className="no-scrollbar -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:gap-5 sm:scroll-px-0 sm:px-0"
       >
         {services.map((service) => (
           <div key={service.id} className="snap-start">
@@ -532,7 +532,7 @@ export default function App() {
       />
 
       {/* PAGE SWITCHER: Every route renders as its own dedicated full page (zero popups!) */}
-      <main>
+      <main className="overflow-x-clip">
         {route.view === 'service' && activeService ? (
           <ServicePage
             service={activeService}
