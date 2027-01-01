@@ -16,7 +16,7 @@ export function Footer({
 }: FooterProps) {
   return (
     <footer className="overflow-x-clip border-t border-[#E8E8E6] bg-[#F5F5F4] pb-36 pt-12 text-[#0F0F0F] sm:pb-28">
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full px-4 sm:px-6 lg:px-8 xl:px-10">
         <div className="flex flex-wrap items-center justify-between gap-4 pb-8">
           <div className="flex items-center gap-3">
             <img

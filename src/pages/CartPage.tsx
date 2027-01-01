@@ -117,7 +117,7 @@ export function CartPage({
   return (
     <div className="min-h-[82vh] bg-[#FAFAFA] pb-28">
       <div className="border-b border-[#ECECE8] bg-white">
-        <div className="mx-auto flex max-w-[1280px] items-center gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
+        <div className="mx-auto flex w-full items-center gap-3 px-4 py-3.5 sm:px-6 lg:px-8 xl:px-10">
           <button
             type="button"
             onClick={onBack}
@@ -132,7 +132,7 @@ export function CartPage({
         </div>
       </div>
 
-      <div className="mx-auto max-w-[1160px] px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8 xl:px-10">
         {confirmed ? (
           <div className="mx-auto max-w-[560px] rounded-[26px] border border-[#E8E8E4] bg-white p-8 text-center shadow-[0_12px_36px_rgba(15,15,15,0.06)]">
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#E7F8EC] text-[#1AB53A]">

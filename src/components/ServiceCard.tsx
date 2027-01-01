@@ -26,7 +26,7 @@ export function ServiceCard({
           : 'bg-[#0F0F0F] text-white';
 
   return (
-    <article className="group flex w-[238px] shrink-0 flex-col sm:w-[258px]">
+    <article className="group flex w-[238px] shrink-0 flex-col sm:w-[258px] lg:w-[276px]">
       {/* Rounded Photo + Overlapping Urban Company "Add" Button */}
       <div className="relative">
         <button

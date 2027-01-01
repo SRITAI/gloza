@@ -36,7 +36,7 @@ export function LocationPage({
   return (
     <div className="min-h-[82vh] bg-[#FAFAFA] pb-28">
       <div className="border-b border-[#ECECE8] bg-white">
-        <div className="mx-auto flex max-w-[1280px] items-center gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
+        <div className="mx-auto flex w-full items-center gap-3 px-4 py-3.5 sm:px-6 lg:px-8 xl:px-10">
           <button
             type="button"
             onClick={onBack}
@@ -51,7 +51,7 @@ export function LocationPage({
         </div>
       </div>
 
-      <div className="mx-auto max-w-[980px] px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-[1280px] px-4 py-8 sm:px-6 lg:px-8 xl:px-10">
         <div className="rounded-[24px] border border-[#EBEBE7] bg-white p-6 shadow-[0_8px_28px_rgba(15,15,15,0.04)]">
           <h2 className="text-[22px] font-extrabold text-[#0F0F0F]">
             Where should Glowza send your solar crew?

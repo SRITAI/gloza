@@ -21,7 +21,7 @@ export function StoryPage({
   return (
     <div className="min-h-[84vh] bg-[#0D0D0D] pb-28 text-white">
       <div className="border-b border-white/10 bg-[#0D0D0D]/95">
-        <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
+        <div className="mx-auto flex w-full items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8 xl:px-10">
           <button
             type="button"
             onClick={onBack}
@@ -37,7 +37,7 @@ export function StoryPage({
         </div>
       </div>
 
-      <div className="mx-auto max-w-[1160px] px-4 py-9 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-[1440px] px-4 py-9 sm:px-6 lg:px-8 xl:px-10">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
           {/* Left: Vertical Showcase Frame */}
           <div className="lg:col-span-5">

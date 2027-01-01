@@ -55,7 +55,7 @@ export function SavingsShowcase({
 
   return (
     <section className="border-y border-[#EFEFED] bg-[#F7F7F5]">
-      <div className="mx-auto max-w-[1280px] px-4 py-12 sm:px-6 lg:px-8 lg:py-14">
+      <div className="mx-auto w-full px-4 py-12 sm:px-6 lg:px-8 lg:py-14 xl:px-10">
         <div className="mb-7 max-w-[600px]">
           <p className="inline-flex items-center gap-1.5 rounded-full bg-[#FFEC00] px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-[#0F0F0F]">
             <Sparkles className="h-3 w-3" />

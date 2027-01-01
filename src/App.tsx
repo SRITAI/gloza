@@ -118,7 +118,7 @@ function ServiceShelf({
   return (
     <section
       id={id}
-      className="mx-auto max-w-[1280px] scroll-mt-24 px-4 py-9 sm:px-6 lg:px-8 lg:py-11"
+      className="mx-auto w-full scroll-mt-24 px-4 py-9 sm:px-6 lg:px-8 lg:py-11 xl:px-10"
     >
       <div className="mb-5 flex items-end justify-between gap-4">
         <div>
@@ -590,7 +590,7 @@ export default function App() {
             {/* Inline Search Results Filter View */}
             {q && (
               <section className="border-b border-[#EFEFED] bg-[#FAF9EE]">
-                <div className="mx-auto max-w-[1280px] px-4 py-7 sm:px-6 lg:px-8">
+                <div className="mx-auto w-full px-4 py-7 sm:px-6 lg:px-8 xl:px-10">
                   <div className="mb-4 flex items-center justify-between gap-2">
                     <h2 className="text-[19px] font-extrabold text-[#0F0F0F]">
                       {filteredResults.length} results for “{searchQuery}”
@@ -646,7 +646,7 @@ export default function App() {
             <div className="h-2.5 bg-[#F5F5F4]" />
 
             {/* Section 2: New and noteworthy */}
-            <section className="mx-auto max-w-[1280px] px-4 py-9 sm:px-6 lg:px-8 lg:py-11">
+            <section className="mx-auto w-full px-4 py-9 sm:px-6 lg:px-8 lg:py-11 xl:px-10">
               <h2 className="mb-5 text-[22px] font-extrabold tracking-tight text-[#0F0F0F] sm:text-[26px]">
                 New and noteworthy
               </h2>
@@ -708,7 +708,7 @@ export default function App() {
             />
 
             {/* Section 4: Thoughtful curations */}
-            <section className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
+            <section className="mx-auto w-full px-4 py-10 sm:px-6 lg:px-8 lg:py-12 xl:px-10">
               <div className="mb-5">
                 <h2 className="text-[22px] font-extrabold tracking-tight text-[#0F0F0F] sm:text-[26px]">
                   Thoughtful curations
@@ -788,7 +788,7 @@ export default function App() {
             {/* Section 7: Full-Width Flagship Banner */}
             <section
               id="sec-amc-flagship"
-              className="mx-auto max-w-[1280px] scroll-mt-24 px-4 py-6 sm:px-6 lg:px-8 lg:py-8"
+              className="mx-auto w-full scroll-mt-24 px-4 py-6 sm:px-6 lg:px-8 lg:py-8 xl:px-10"
             >
               <div className="relative overflow-hidden rounded-[26px] bg-[#0B0B0B] text-white shadow-[0_18px_50px_rgba(15,15,15,0.16)]">
                 <img
@@ -843,7 +843,7 @@ export default function App() {
             <div className="h-2.5 bg-[#F5F5F4]" />
 
             {/* Section 9: SEO Paragraph & Quick Link Pills */}
-            <section className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
+            <section className="mx-auto w-full px-4 py-10 sm:px-6 lg:px-8 lg:py-12 xl:px-10">
               <div className="max-w-[780px]">
                 <h2 className="text-[20px] font-extrabold text-[#0F0F0F] sm:text-[22px]">
                   Solar panel cleaning services at your doorstep in {location.city}

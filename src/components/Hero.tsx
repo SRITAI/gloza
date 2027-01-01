@@ -64,7 +64,7 @@ export function Hero({
 
   return (
     <section className="hero-solar-backdrop border-b border-[#F2F2F2]">
-      <div className="mx-auto max-w-[1280px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-10">
+      <div className="mx-auto w-full px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-10 xl:px-10">
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8">
           {/* LEFT PANEL: Urban Company Signature White Category Card */}
           <div className="rounded-[22px] border border-[#EFEFED] bg-white p-5 shadow-[0_8px_32px_rgba(15,15,15,0.06)] sm:p-6 lg:col-span-6">

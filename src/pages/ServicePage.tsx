@@ -74,7 +74,7 @@ export function ServicePage({
     <div className="min-h-[80vh] bg-[#FAFAFA] pb-28">
       {/* Top Breadcrumb Bar */}
       <div className="border-b border-[#ECECE8] bg-white">
-        <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
+        <div className="mx-auto flex w-full items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8 xl:px-10">
           <div className="flex min-w-0 items-center gap-2 text-[13px]">
             <button
               type="button"
@@ -102,7 +102,7 @@ export function ServicePage({
       </div>
 
       {/* Main 2-Column Full Page Layout */}
-      <div className="mx-auto max-w-[1280px] px-4 py-7 sm:px-6 lg:px-8 lg:py-9">
+      <div className="mx-auto w-full px-4 py-7 sm:px-6 lg:px-8 lg:py-9 xl:px-10">
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
           {/* LEFT COLUMN: Gallery, Details, Inclusions, Process, Reviews */}
           <div className="space-y-6 lg:col-span-7">

@@ -85,7 +85,7 @@ export function Header({
           : 'border-[#F0F0F0] bg-white'
       }`}
     >
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full px-4 sm:px-6 lg:px-8 xl:px-10">
         <div
           className={`flex items-center justify-between gap-3 transition-all duration-300 ${
             scrolled ? 'h-[64px]' : 'h-[72px]'
@@ -145,7 +145,7 @@ export function Header({
           <div
             ref={searchWrapRef}
             className={`relative hidden flex-1 md:block ${
-              scrolled ? 'max-w-[600px]' : 'max-w-[480px]'
+              scrolled ? 'max-w-[720px]' : 'max-w-[620px]'
             } transition-all duration-300`}
           >
             <div className="flex items-center gap-2.5 rounded-full border border-[#E2E2E2] bg-[#FAFAFA] px-4 py-2.5 transition focus-within:border-[#0F0F0F] focus-within:bg-white focus-within:shadow-[0_4px_18px_rgba(15,15,15,0.08)]">

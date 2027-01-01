@@ -15,7 +15,7 @@ export function BookingsPage({
   return (
     <div className="min-h-[82vh] bg-[#FAFAFA] pb-28">
       <div className="border-b border-[#ECECE8] bg-white">
-        <div className="mx-auto flex max-w-[1280px] items-center gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
+        <div className="mx-auto flex w-full items-center gap-3 px-4 py-3.5 sm:px-6 lg:px-8 xl:px-10">
           <button
             type="button"
             onClick={onBack}
@@ -30,7 +30,7 @@ export function BookingsPage({
         </div>
       </div>
 
-      <div className="mx-auto max-w-[920px] px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-[1280px] px-4 py-8 sm:px-6 lg:px-8 xl:px-10">
         {bookings.length === 0 ? (
           <div className="rounded-[24px] border border-[#EBEBE7] bg-white p-12 text-center">
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#F5F5F4] text-[#777]">

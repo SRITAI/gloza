@@ -24,7 +24,7 @@ export function PromoCarousel({
   };
 
   return (
-    <section className="mx-auto max-w-[1280px] px-4 py-9 sm:px-6 lg:px-8 lg:py-11">
+    <section className="mx-auto w-full px-4 py-9 sm:px-6 lg:px-8 lg:py-11 xl:px-10">
       <div className="mb-5 flex items-end justify-between gap-4">
         <div>
           <h2 className="text-[22px] font-extrabold tracking-tight text-[#0F0F0F] sm:text-[26px]">
@@ -65,7 +65,7 @@ export function PromoCarousel({
             <article
               key={b.id}
               onClick={() => onBannerClick(b)}
-              className={`group relative flex min-h-[210px] w-[86vw] max-w-[410px] shrink-0 cursor-pointer snap-start flex-col justify-between overflow-hidden rounded-[20px] p-6 transition hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(15,15,15,0.12)] sm:w-[390px] ${
+              className={`group relative flex min-h-[210px] w-[86vw] max-w-[460px] shrink-0 cursor-pointer snap-start flex-col justify-between overflow-hidden rounded-[20px] p-6 transition hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(15,15,15,0.12)] sm:w-[400px] xl:w-[430px] ${
                 isLight ? 'bg-[#F4F4F1] text-[#0F0F0F]' : 'bg-[#111111] text-white'
               }`}
             >
