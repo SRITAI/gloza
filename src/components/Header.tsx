@@ -8,7 +8,7 @@ import {
   User,
   X,
 } from 'lucide-react';
-import type { LocationOption, ServiceItem } from '../types';
+import { HeaderMascot, SearchBarBubbles } from './HeaderMascot';
 
 interface HeaderProps {
   location: LocationOption;
@@ -16,7 +16,6 @@ interface HeaderProps {
   cartCount: number;
   bookingsCount: number;
   searchQuery: string;
-  headerPinRef: React.RefObject<HTMLDivElement | null>;
   onSearchChange: (q: string) => void;
   onOpenLocation: () => void;
   onOpenCart: () => void;
@@ -25,13 +24,14 @@ interface HeaderProps {
   onLogoClick: () => void;
 }
 
+import type { LocationOption, ServiceItem } from '../types';
+
 export function Header({
   location,
   services,
   cartCount,
   bookingsCount,
   searchQuery,
-  headerPinRef,
   onSearchChange,
   onOpenLocation,
   onOpenCart,
@@ -87,8 +87,8 @@ export function Header({
     >
       <div className="mx-auto w-full px-4 sm:px-6 lg:px-8 xl:px-10">
         <div
-          className={`flex items-center justify-between gap-3 transition-all duration-300 ${
-            scrolled ? 'h-[64px]' : 'h-[72px]'
+          className={`flex items-end justify-between gap-3 pb-3 transition-all duration-300 md:items-center md:pb-2 ${
+            scrolled ? 'pt-2 md:h-[106px] md:pt-12' : 'pt-2 md:h-[114px] md:pt-13'
           }`}
         >
           {/* Left: Brand + Location Selector */}
@@ -114,7 +114,7 @@ export function Header({
               }`}
             />
 
-            {/* Location & Live ETA trigger (target for Splash pin fly!) */}
+            {/* Location & Live ETA trigger */}
             <button
               type="button"
               onClick={onOpenLocation}
@@ -127,12 +127,7 @@ export function Header({
                 <span>{location.slotLabel}</span>
               </div>
               <div className="flex w-full items-center gap-1 text-[13px] font-semibold text-[#0F0F0F]">
-                <div
-                  ref={headerPinRef}
-                  className="inline-flex h-4 w-4 shrink-0 items-center justify-center"
-                >
-                  <MapPin className="h-3.5 w-3.5 text-[#0F0F0F]" />
-                </div>
+                <MapPin className="h-3.5 w-3.5 shrink-0 text-[#0F0F0F]" />
                 <span className="truncate">
                   {location.area} · {location.city}
                 </span>
@@ -141,14 +136,16 @@ export function Header({
             </button>
           </div>
 
-          {/* Center: Urban Company Pill Search Bar */}
+          {/* Center: Urban Company Pill Search Bar with Waving Glowza Mascot */}
           <div
             ref={searchWrapRef}
             className={`relative hidden flex-1 md:block ${
               scrolled ? 'max-w-[720px]' : 'max-w-[620px]'
             } transition-all duration-300`}
           >
-            <div className="flex items-center gap-2.5 rounded-full border border-[#E2E2E2] bg-[#FAFAFA] px-4 py-2.5 transition focus-within:border-[#0F0F0F] focus-within:bg-white focus-within:shadow-[0_4px_18px_rgba(15,15,15,0.08)]">
+            <HeaderMascot />
+            <SearchBarBubbles />
+            <div className="relative z-10 flex items-center gap-2.5 rounded-full border border-[#E2E2E2] bg-white px-4 py-2.5 shadow-[0_4px_16px_rgba(15,15,15,0.04)] transition focus-within:border-[#0F0F0F] focus-within:shadow-[0_4px_18px_rgba(15,15,15,0.08)]">
               <Search className="h-4 w-4 shrink-0 text-[#545454]" />
               <input
                 type="text"
@@ -172,7 +169,7 @@ export function Header({
             </div>
 
             {showDropdown && (
-              <div className="absolute left-0 right-0 top-[calc(100%+8px)] overflow-hidden rounded-2xl border border-[#EBEBEB] bg-white shadow-[0_18px_48px_rgba(15,15,15,0.12)]">
+              <div className="absolute left-0 right-0 top-[calc(100%+8px)] z-30 overflow-hidden rounded-2xl border border-[#EBEBEB] bg-white shadow-[0_18px_48px_rgba(15,15,15,0.12)]">
                 <div className="border-b border-[#F2F2F2] px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-[#757575]">
                   {q ? `Results for "${searchQuery}"` : 'Popular right now'}
                 </div>
@@ -259,15 +256,18 @@ export function Header({
           </div>
         </div>
 
-        {/* Mobile Secondary Row: Search + compact inline location trigger (consistent height, zero scroll jump) */}
-        <div className="pb-3 md:hidden">
-          <div className="flex items-center gap-2 rounded-full border border-[#E2E2E2] bg-[#FAFAFA] px-3.5 py-2">
+        {/* Mobile Secondary Row: Search with Waving Glowza Mascot */}
+        <div className="relative pb-3 pt-7 md:hidden">
+          <div className="relative">
+            <HeaderMascot compact />
+            <SearchBarBubbles />
+            <div className="relative z-10 flex items-center gap-2 rounded-full border border-[#E2E2E2] bg-white px-3.5 py-2 shadow-[0_3px_12px_rgba(15,15,15,0.04)]">
             <Search className="h-4 w-4 shrink-0 text-[#666]" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
-              placeholder="Search panel wash, bird net, AMC..."
+              placeholder="Search wash, AMC..."
               className="w-full min-w-0 bg-transparent text-[13.5px] font-medium text-[#0F0F0F] placeholder:text-[#757575] focus:outline-none"
             />
             {searchQuery ? (
@@ -290,6 +290,7 @@ export function Header({
                 <span className="max-w-[82px] truncate">{location.area}</span>
               </button>
             )}
+            </div>
           </div>
         </div>
       </div>

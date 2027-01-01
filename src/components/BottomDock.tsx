@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Bird, Droplets, Home, ShieldCheck, Sparkles, Wrench } from 'lucide-react';
+import { Bird, Droplets, Home, ShieldCheck } from 'lucide-react';
 import type { DockTab } from '../types';
 
 interface BottomDockProps {
@@ -17,9 +17,7 @@ const DOCK_ITEMS: {
   { id: 'home', label: 'Glowza', icon: <Home className="h-[18px] w-[18px] sm:h-[19px] sm:w-[19px]" /> },
   { id: 'wash', label: 'Wash', icon: <Droplets className="h-[18px] w-[18px] sm:h-[19px] sm:w-[19px]" />, dot: true },
   { id: 'amc', label: 'AMC', icon: <ShieldCheck className="h-[18px] w-[18px] sm:h-[19px] sm:w-[19px]" /> },
-  { id: 'coatings', label: 'Coatings', icon: <Sparkles className="h-[18px] w-[18px] sm:h-[19px] sm:w-[19px]" /> },
   { id: 'birds', label: 'Birds', icon: <Bird className="h-[18px] w-[18px] sm:h-[19px] sm:w-[19px]" /> },
-  { id: 'repair', label: 'Audit', icon: <Wrench className="h-[18px] w-[18px] sm:h-[19px] sm:w-[19px]" /> },
 ];
 
 export function BottomDock({ activeTab, isDark = false, onSelectTab }: BottomDockProps) {
@@ -65,7 +63,7 @@ export function BottomDock({ activeTab, isDark = false, onSelectTab }: BottomDoc
     >
       <nav
         aria-label="Quick category navigation"
-        className={`pointer-events-auto relative w-full max-w-[548px] rounded-full p-1 transition-colors duration-300 sm:p-1.5 ${
+        className={`pointer-events-auto relative w-full max-w-[400px] rounded-full p-1 transition-colors duration-300 sm:p-1.5 ${
           isDark ? 'gz-glass-dock-dark' : 'gz-glass-dock'
         }`}
         style={{ transform: 'translateZ(0)' }}
@@ -78,11 +76,11 @@ export function BottomDock({ activeTab, isDark = false, onSelectTab }: BottomDoc
           <div className="absolute inset-x-5 top-0 h-[44%] rounded-b-full bg-gradient-to-b from-white/55 to-transparent opacity-65" />
         </div>
 
-        <div className="relative grid grid-cols-6 items-center">
+        <div className="relative grid grid-cols-4 items-center">
           {/* Sliding Liquid Glass Active Capsule */}
           <div
             aria-hidden="true"
-            className={`pointer-events-none absolute inset-y-0 left-0 w-1/6 rounded-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            className={`pointer-events-none absolute inset-y-0 left-0 w-1/4 rounded-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
               isDark
                 ? 'border border-[#FFEC00]/35 bg-[#FFEC00]/92 shadow-[0_6px_18px_rgba(255,236,0,0.28)]'
                 : 'gz-glass-active-pill'
@@ -113,7 +111,7 @@ export function BottomDock({ activeTab, isDark = false, onSelectTab }: BottomDoc
                     <span className="absolute -right-1 -top-0.5 h-2 w-2 rounded-full border border-white/80 bg-[#E11D48] shadow-sm" />
                   )}
                 </span>
-                <span className="max-w-full truncate px-0.5 text-[9.5px] font-bold leading-tight tracking-tight drop-shadow-[0_1px_1px_rgba(255,255,255,0.25)] sm:text-[10.5px]">
+                <span className="max-w-full truncate px-0.5 text-[10px] font-bold leading-tight tracking-tight drop-shadow-[0_1px_1px_rgba(255,255,255,0.25)] sm:text-[10.5px]">
                   {item.label}
                 </span>
               </button>

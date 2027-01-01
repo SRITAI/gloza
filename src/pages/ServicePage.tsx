@@ -30,9 +30,7 @@ interface ServicePageProps {
 const CATEGORY_LABEL: Record<ServiceItem['category'], string> = {
   wash: 'Panel Cleaning',
   amc: 'Annual AMC Plans',
-  coatings: 'Protection & Kits',
   birds: 'Bird Proofing',
-  repair: 'Thermal & Audits',
   commercial: 'Commercial Solar',
 };
 

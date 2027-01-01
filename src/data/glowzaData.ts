@@ -171,41 +171,15 @@ export const HERO_CATEGORIES: CategoryTile[] = [
     targetServiceId: 'amc-shield-plan',
   },
   {
-    id: 'cat-thermal',
-    label: 'Thermal Hotspot Audit',
-    iconKey: 'thermal',
-    etaPill: '45 mins',
-    pillTone: 'green',
-    targetTab: 'repair',
-    targetServiceId: 'thermal-audit',
-  },
-  {
-    id: 'cat-inverter',
-    label: 'Inverter & Earthing Check',
-    iconKey: 'inverter',
-    etaPill: '45 mins',
-    pillTone: 'green',
-    targetTab: 'repair',
-    targetServiceId: 'inverter-earthing',
-  },
-  {
     id: 'cat-robotic',
     label: 'Robotic Brush Clean',
     iconKey: 'robotic',
-    targetTab: 'coatings',
+    targetTab: 'wash',
     targetServiceId: 'robotic-wash',
   },
 ];
 
 export const SMART_ADDONS = [
-  {
-    id: 'addon-nano',
-    title: 'Anti-Dust Nano Coat',
-    image: '/images/nano-coat.jpg',
-    badge: 'Sale',
-    badgeTone: 'green' as const,
-    serviceId: 'hydro-nano-coat',
-  },
   {
     id: 'addon-dm',
     title: 'DM Water Filter Kit',
@@ -239,7 +213,7 @@ export const HERO_BANNERS: PromoBanner[] = [
   {
     id: 'hb-amc',
     eyebrow: 'ANNUAL SHIELD',
-    title: '12 Monthly Washes + Audit',
+    title: '12 Monthly Washes Shield',
     subtitle: 'Keep your rooftop array peaking all year with automatic slot reminders',
     priceText: '₹2,499/yr',
     mrpText: '₹3,999',
@@ -248,19 +222,6 @@ export const HERO_BANNERS: PromoBanner[] = [
     image: '/images/amc-shield.jpg',
     targetServiceId: 'amc-shield-plan',
     theme: 'obsidian',
-  },
-  {
-    id: 'hb-nano',
-    eyebrow: 'HYDROPHOBIC PROTECTION',
-    title: 'Anti-Dust Nano Glass Seal',
-    subtitle: 'Lotus-effect rain repelling coat that cuts dust build-up by up to 60%',
-    priceText: '₹799',
-    mrpText: '₹1,299',
-    discountBadge: 'NEW',
-    ctaLabel: 'Explore',
-    image: '/images/nano-coat.jpg',
-    targetServiceId: 'hydro-nano-coat',
-    theme: 'slate',
   },
 ];
 
@@ -352,64 +313,28 @@ export const SERVICES: ServiceItem[] = [
     mrp: 3999,
     badge: { text: 'Save 37%', tone: 'green' },
     shortSummary:
-      'Complete worry-free yearly solar care: 12 scheduled DM-water washes, 2 thermal hotspot scans, and priority 24-hour technician dispatch.',
+      'Complete worry-free yearly solar care: 12 scheduled DM-water washes, auto slot reminders, and priority 24-hour crew dispatch.',
     highlights: [
       '12 scheduled monthly washes (auto WhatsApp reminders)',
-      '2 complimentary infrared thermal & inverter health audits',
+      'Zero-TDS DM water + soft rotary brushes every visit',
       'Zero surge pricing during dusty summer peak months',
       'Monthly power-recovery & photo care log',
     ],
     processSteps: [
-      'First baseline deep wash + thermal efficiency report',
+      'First baseline deep wash + before/after photo report',
       'Recurring monthly morning slot locked to your calendar',
-      'Bi-annual DC string, MC4 connector & earthing check',
-      'Priority support if your inverter shows any alert',
+      'Dedicated soft-brush wash & squeegee dry every month',
+      'Priority 24-hour reschedule or emergency dust-storm slot',
     ],
     variants: [
       { id: 'amc-3kw', label: '1 – 3 kW · 12 Visits/yr', subtitle: 'Just ₹208 per visit', price: 2499, mrp: 3999, duration: '12 Months' },
       { id: 'amc-5kw', label: '4 – 6 kW · 12 Visits/yr', subtitle: 'Most popular home AMC', price: 3899, mrp: 5999, duration: '12 Months' },
-      { id: 'amc-10kw', label: '7 – 10 kW · 12 Visits/yr', subtitle: 'Includes 4 thermal scans', price: 6499, mrp: 9999, duration: '12 Months' },
+      { id: 'amc-10kw', label: '7 – 10 kW · 12 Visits/yr', subtitle: 'Priority morning slots', price: 6499, mrp: 9999, duration: '12 Months' },
     ],
     reviews: [
       { name: 'Ankur Verma', area: 'Kidwai Nagar', rating: 5, text: 'Best investment after installing solar. I do not even have to call — they message the night before and clean at 7 AM.', date: '5 days ago' },
     ],
     keywords: ['amc', 'annual', 'subscription', 'monthly', 'yearly', 'shield', 'maintenance', 'plan'],
-  },
-  {
-    id: 'hydro-nano-coat',
-    title: 'Anti-Dust Hydrophobic Nano Coat',
-    category: 'coatings',
-    sectionTags: ['most-booked', 'addon'],
-    image: '/images/nano-coat.jpg',
-    rating: 4.89,
-    reviewCount: '640',
-    duration: '75 mins',
-    startsAt: 799,
-    mrp: 1299,
-    badge: { text: 'New', tone: 'red' },
-    shortSummary:
-      'Transparent lotus-effect SiO2 coating that repels rainwater streaks, dust, and pollen—cutting cleaning frequency in half.',
-    highlights: [
-      'Optically invisible anti-soiling glass layer (zero power loss)',
-      'Makes rain naturally roll dust particles off your array',
-      '6 to 9 months UV-stable weather durability',
-      'Includes full pre-coat DM-water deep wash',
-    ],
-    processSteps: [
-      'Deep DM-water wash & grease-free surface prep',
-      'Lint-free microfiber application of SiO2 nano formula',
-      '30-minute solar curing under shade/morning light',
-      'Hydrophobic bead test photo proof',
-    ],
-    variants: [
-      { id: 'nc-3kw', label: '1 – 3 kW Array', subtitle: 'Wash + nano seal', price: 799, mrp: 1299, duration: '75 mins' },
-      { id: 'nc-5kw', label: '4 – 6 kW Array', subtitle: 'Wash + nano seal', price: 1349, mrp: 2199, duration: '100 mins' },
-      { id: 'nc-10kw', label: '7 – 10 kW Array', subtitle: 'Wash + nano seal', price: 2299, mrp: 3699, duration: '140 mins' },
-    ],
-    reviews: [
-      { name: 'Sandeep Singh', area: 'Kalyanpur', rating: 5, text: 'Even after heavy Kanpur dust storms, one quick splash clears the panels completely.', date: '1 week ago' },
-    ],
-    keywords: ['nano', 'coat', 'coating', 'hydrophobic', 'anti dust', 'lotus', 'seal'],
   },
   {
     id: 'pigeon-netting',
@@ -448,74 +373,6 @@ export const SERVICES: ServiceItem[] = [
     keywords: ['pigeon', 'bird', 'netting', 'mesh', 'nesting', 'guard', 'spike'],
   },
   {
-    id: 'thermal-audit',
-    title: 'Infrared Thermal Hotspot Audit',
-    category: 'repair',
-    sectionTags: ['most-booked', 'essentials'],
-    image: '/images/thermal-audit.jpg',
-    rating: 4.95,
-    reviewCount: '510',
-    duration: '40 mins',
-    startsAt: 699,
-    mrp: 1199,
-    shortSummary:
-      'Spot invisible cell hotspots, loose MC4 connectors, bypass-diode failures, and micro-cracks before they lower generation or cause hazards.',
-    highlights: [
-      'Pro handheld IR thermography scan of every panel',
-      'Identifies silent 10–35% string underperformance',
-      'PDF health card with thermal photos & action steps',
-      'Checks DC combiner box & MC4 connector heat load',
-    ],
-    processSteps: [
-      'Capture ambient irradiance & peak midday load reading',
-      'Full panel-by-panel infrared thermal scan',
-      'Junction box, isolator & MC4 connector heat check',
-      'Instant digital PDF report shared on WhatsApp',
-    ],
-    variants: [
-      { id: 'th-res', label: 'Residential (up to 10 kW)', subtitle: 'Full array PDF report', price: 699, mrp: 1199, duration: '40 mins' },
-      { id: 'th-com', label: 'Commercial (11 – 50 kW)', subtitle: 'String-level mapping', price: 1899, mrp: 2999, duration: '90 mins' },
-    ],
-    reviews: [
-      { name: 'Karan Mehta', area: 'Saket, South Delhi', rating: 5, text: 'Caught a glowing loose MC4 joint before summer! Worth every rupee.', date: '3 days ago' },
-    ],
-    keywords: ['thermal', 'hotspot', 'audit', 'infrared', 'inspection', 'fault', 'check'],
-  },
-  {
-    id: 'inverter-earthing',
-    title: 'Inverter, String & Earthing Check',
-    category: 'repair',
-    sectionTags: ['most-booked', 'essentials'],
-    image: '/images/inverter-check.jpg',
-    rating: 4.90,
-    reviewCount: '730',
-    duration: '45 mins',
-    startsAt: 449,
-    mrp: 799,
-    shortSummary:
-      'Complete electrical tune-up of solar inverter cooling fans, DC/AC surge arrestors, earth pit continuity, and net-meter logs.',
-    highlights: [
-      'String Voc/Isc clamp-meter check for every array row',
-      'Earthing resistance & lightning arrestor verification',
-      'Inverter dust blowout & thermal paste fan inspect',
-      'Wi-Fi monitoring app reconnection if offline',
-    ],
-    processSteps: [
-      'Review inverter error history & daily kWh curve',
-      'Digital multimeter testing of DC strings & SPD health',
-      'Inverter heatsink dusting & ventilation check',
-      'Tightening loose AC/DC terminal lugs & log report',
-    ],
-    variants: [
-      { id: 'inv-std', label: 'Single Inverter Check', subtitle: 'Up to 10 kW residential', price: 449, mrp: 799, duration: '45 mins' },
-      { id: 'inv-dual', label: 'Dual / 3-Phase System', subtitle: '10 – 30 kW site tune-up', price: 999, mrp: 1699, duration: '75 mins' },
-    ],
-    reviews: [
-      { name: 'Manish Shukla', area: 'Govind Nagar', rating: 5, text: 'My Growatt app had been offline for 2 months. Technician fixed Wi-Fi and tightened a loose earthing bolt in 35 minutes.', date: '1 week ago' },
-    ],
-    keywords: ['inverter', 'earthing', 'wiring', 'repair', 'dc', 'multimeter', 'app', 'wifi'],
-  },
-  {
     id: 'commercial-plant-wash',
     title: 'Commercial & Factory Array Wash',
     category: 'commercial',
@@ -536,7 +393,7 @@ export const SERVICES: ServiceItem[] = [
       'GST invoice & monthly generation recovery report',
     ],
     processSteps: [
-      'Free site walk-through & water/access point audit',
+      'Free site walk-through & water/access check',
       'Safety perimeter & fall-arrest harness setup',
       'Mechanized soft rotary scrubbing with DM rinse',
       'Management sign-off with timestamped drone/roof photos',
@@ -589,7 +446,7 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'dm-kit-rental',
     title: 'Home DM Water Care Kit',
-    category: 'coatings',
+    category: 'wash',
     sectionTags: ['addon', 'commercial'],
     image: '/images/dm-kit.jpg',
     rating: 4.86,
@@ -699,18 +556,14 @@ export const SPOTLIGHT_BANNERS: PromoBanner[] = [
 ];
 
 export const NEW_AND_NOTEWORTHY = [
-  { title: 'Anti-Dust Nano Coat', image: '/images/nano-coat.jpg', badge: 'New', tone: 'red' as const, serviceId: 'hydro-nano-coat' },
   { title: 'DM Water Deep Wash', image: '/images/hero-wash.jpg', serviceId: 'deep-rooftop-wash' },
   { title: 'Hard-Water Descaling', image: '/images/hardwater-scrub.jpg', badge: 'Hot', tone: 'yellow' as const, serviceId: 'hardwater-descaling' },
   { title: 'Pigeon Net Install', image: '/images/bird-net.jpg', serviceId: 'pigeon-netting' },
-  { title: 'Thermal Hotspot Scan', image: '/images/thermal-audit.jpg', badge: 'New', tone: 'red' as const, serviceId: 'thermal-audit' },
-  { title: 'Inverter Health Check', image: '/images/inverter-check.jpg', serviceId: 'inverter-earthing' },
   { title: 'Annual AMC Shield', image: '/images/amc-shield.jpg', badge: 'Save 37%', tone: 'green' as const, serviceId: 'amc-shield-plan' },
   { title: 'Factory Shed Arrays', image: '/images/commercial-amc.jpg', serviceId: 'commercial-plant-wash' },
   { title: 'Rotary Brush Wash', image: '/images/real-brush-wash.jpg', serviceId: 'robotic-wash' },
   { title: 'DM Filter DIY Kit', image: '/images/dm-kit.jpg', serviceId: 'dm-kit-rental' },
   { title: 'Society Group Wash', image: '/images/real-clean-rooftop.jpg', badge: 'Save 45%', tone: 'green' as const, serviceId: 'society-group-wash' },
-  { title: 'Heavy Dust Restore', image: '/images/real-dirty-panel.jpg', serviceId: 'hardwater-descaling' },
 ];
 
 export const STORY_CURATIONS: StoryItem[] = [
@@ -724,17 +577,6 @@ export const STORY_CURATIONS: StoryItem[] = [
     caption: 'A 5 kW Swaroop Nagar rooftop jumped from 14.8 to 17.9 units/day right after a 45-minute zero-TDS DM wash.',
     serviceId: 'deep-rooftop-wash',
     resultStat: '+18% daily output',
-  },
-  {
-    id: 'st-2',
-    serifTitle: 'Thermal',
-    sansTitle: 'CHECK',
-    duration: '0:28',
-    views: '19K views',
-    image: '/images/thermal-audit.jpg',
-    caption: 'Infrared scanning uncovered a 24°C overheated MC4 junction before peak summer load damaged the inverter string.',
-    serviceId: 'thermal-audit',
-    resultStat: 'Caught before fault',
   },
   {
     id: 'st-3',
@@ -760,39 +602,6 @@ export const STORY_CURATIONS: StoryItem[] = [
   },
 ];
 
-export const DEEPER_CLEAN_BANNERS: PromoBanner[] = [
-  {
-    id: 'dc-1',
-    eyebrow: 'LOTUS EFFECT',
-    title: 'Hydrophobic Anti-Dust Coat',
-    subtitle: 'Prevents dry soot & bird marks from bonding to glass.',
-    ctaLabel: 'Add coat',
-    image: '/images/nano-coat.jpg',
-    targetServiceId: 'hydro-nano-coat',
-    theme: 'slate',
-  },
-  {
-    id: 'dc-2',
-    eyebrow: 'DIY CARE',
-    title: 'Glowza DM Water Filter Kit',
-    subtitle: 'Clean panels spot-free yourself with soft telescopic reach.',
-    ctaLabel: 'View kit',
-    image: '/images/dm-kit.jpg',
-    targetServiceId: 'dm-kit-rental',
-    theme: 'light',
-  },
-  {
-    id: 'dc-3',
-    eyebrow: 'ELECTRICAL HEALTH',
-    title: 'Inverter & Earthing Tune-Up',
-    subtitle: 'Ensure safe DC strings, tight lugs, and live Wi-Fi logs.',
-    ctaLabel: 'Book check',
-    image: '/images/inverter-check.jpg',
-    targetServiceId: 'inverter-earthing',
-    theme: 'obsidian',
-  },
-];
-
 export const POPULAR_SEARCH_PILLS = [
   '3kW rooftop solar wash',
   '5kW deep DM wash',
@@ -801,9 +610,6 @@ export const POPULAR_SEARCH_PILLS = [
   'Bird-dropping scrub',
   'Pigeon netting for solar',
   'Annual AMC (12 visits)',
-  'Anti-dust nano coating',
-  'Infrared thermal audit',
-  'Inverter & earthing check',
   'Factory shed array wash',
   'Housing society group wash',
   'Robotic brush cleaning',
@@ -811,7 +617,6 @@ export const POPULAR_SEARCH_PILLS = [
   '2-visit summer dust pack',
   'Bifacial panel care',
   'Monsoon recovery wash',
-  'MC4 connector heat check',
 ];
 
 export const PROMO_CODES: Record<string, { label: string; type: 'pct' | 'flat'; value: number }> = {

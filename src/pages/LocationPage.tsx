@@ -1,12 +1,11 @@
 import { useState } from 'react';
-import { ArrowLeft, Check, MapPin, RotateCcw, Search } from 'lucide-react';
+import { ArrowLeft, Check, MapPin, Search } from 'lucide-react';
 import type { LocationOption } from '../types';
 
 interface LocationPageProps {
   locations: LocationOption[];
   activeLocation: LocationOption;
   onSelect: (loc: LocationOption) => void;
-  onReplayWithLocation: (loc: LocationOption) => void;
   onBack: () => void;
 }
 
@@ -16,7 +15,6 @@ export function LocationPage({
   locations,
   activeLocation,
   onSelect,
-  onReplayWithLocation,
   onBack,
 }: LocationPageProps) {
   const [activeHub, setActiveHub] = useState<LocationOption['hub']>(activeLocation.hub);
@@ -123,15 +121,9 @@ export function LocationPage({
                     </div>
                   </button>
 
-                  <button
-                    type="button"
-                    onClick={() => onReplayWithLocation(loc)}
-                    className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#F5F5F2] px-3 py-1.5 text-[11.5px] font-bold text-[#333] hover:bg-[#FFEC00] hover:text-[#0F0F0F]"
-                    title="Select locality and replay opening drop-pin animation"
-                  >
-                    <span className="text-[#1AB53A]">{loc.slotLabel}</span>
-                    <RotateCcw className="h-3 w-3" />
-                  </button>
+                  <span className="shrink-0 rounded-full bg-[#E7F8EC] px-2.5 py-1 text-[11.5px] font-bold text-[#12892B]">
+                    {loc.slotLabel}
+                  </span>
                 </div>
               );
             })}

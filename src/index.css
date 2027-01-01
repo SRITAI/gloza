@@ -252,6 +252,147 @@
   bottom: calc(env(safe-area-inset-bottom, 0px) + 22px);
 }
 
+/* =====================================================================
+   HEADER MASCOT & HERO SCRUBBING ANIMATIONS
+   ===================================================================== */
+@keyframes gzMascotWave {
+  0%, 100% {
+    transform: rotate(-10deg);
+  }
+  25% {
+    transform: rotate(16deg);
+  }
+  50% {
+    transform: rotate(-8deg);
+  }
+  75% {
+    transform: rotate(14deg);
+  }
+}
+
+@keyframes gzMascotBob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes gzBubbleFloat {
+  0% {
+    transform: translateY(0px) scale(0.95);
+    opacity: 0.78;
+  }
+  50% {
+    transform: translateY(-6px) scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0px) scale(0.95);
+    opacity: 0.78;
+  }
+}
+
+@keyframes gzSparkleTwinkle {
+  0%, 100% {
+    transform: scale(0.78) rotate(0deg);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.16) rotate(8deg);
+    opacity: 1;
+  }
+}
+
+@keyframes gzScrubWoman {
+  0%, 100% {
+    transform: translate(0px, 0px);
+  }
+  50% {
+    transform: translate(9px, -4px);
+  }
+}
+
+@keyframes gzScrubMan {
+  0%, 100% {
+    transform: translate(0px, 0px);
+  }
+  50% {
+    transform: translate(-9px, 4px);
+  }
+}
+
+@keyframes gzPinBounce {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes gzSplashPop {
+  0%, 100% {
+    transform: scale(0.92);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.14);
+    opacity: 1;
+  }
+}
+
+.gz-mascot-wave {
+  transform-box: fill-box;
+  transform-origin: 18% 82%;
+  animation: gzMascotWave 1.65s ease-in-out infinite;
+}
+
+.gz-mascot-bob {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: gzMascotBob 2.6s ease-in-out infinite;
+}
+
+.gz-bubble-1 {
+  animation: gzBubbleFloat 2.8s ease-in-out infinite;
+}
+
+.gz-bubble-2 {
+  animation: gzBubbleFloat 3.3s ease-in-out 0.7s infinite;
+}
+
+.gz-sparkle-1 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gzSparkleTwinkle 2.1s ease-in-out infinite;
+}
+
+.gz-sparkle-2 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gzSparkleTwinkle 2.5s ease-in-out 0.85s infinite;
+}
+
+.gz-scrub-woman {
+  animation: gzScrubWoman 1.85s ease-in-out infinite;
+}
+
+.gz-scrub-man {
+  animation: gzScrubMan 2.05s ease-in-out 0.3s infinite;
+}
+
+.gz-pin-bounce {
+  animation: gzPinBounce 2.4s ease-in-out infinite;
+}
+
+.gz-splash-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gzSplashPop 1.6s ease-in-out infinite;
+}
+
 .gz-glass-dock {
   background: linear-gradient(
     180deg,

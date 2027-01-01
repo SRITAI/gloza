@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight, Play, ShieldCheck } from 'lucide-react';
 import {
-  DEEPER_CLEAN_BANNERS,
   HERO_BANNERS,
   HERO_CATEGORIES,
   LOCATIONS,
@@ -21,7 +20,6 @@ import type {
   ServiceItem,
   ServiceVariant,
 } from './types';
-import { GlowzaSplash } from './components/GlowzaSplash';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { PromoCarousel } from './components/PromoCarousel';
@@ -194,10 +192,6 @@ export default function App() {
     return LOCATIONS[0];
   });
 
-  // Always show Urban Company-style opening splash animation on initial load
-  const [showSplash, setShowSplash] = useState(true);
-  const [splashKey, setSplashKey] = useState(0);
-
   const [cart, setCart] = useState<CartItem[]>(() => {
     try {
       const raw = localStorage.getItem(STORAGE_CART);
@@ -219,8 +213,6 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<DockTab>('home');
   const [searchQuery, setSearchQuery] = useState('');
   const [toast, setToast] = useState<string | null>(null);
-
-  const headerPinRef = useRef<HTMLDivElement | null>(null);
 
   // Real browser History API navigation (no popups!)
   const navigate = useCallback((next: RouteState, scrollToId?: string) => {
@@ -281,16 +273,6 @@ export default function App() {
       // ignore
     }
   }, [location]);
-
-  useEffect(() => {
-    if (showSplash) {
-      const prev = document.body.style.overflow;
-      document.body.style.overflow = 'hidden';
-      return () => {
-        document.body.style.overflow = prev;
-      };
-    }
-  }, [showSplash]);
 
   // Dynamic page title per route
   useEffect(() => {
@@ -431,9 +413,7 @@ export default function App() {
     const map: Record<Exclude<DockTab, 'home'>, string> = {
       wash: 'sec-most-booked',
       amc: 'sec-amc-flagship',
-      coatings: 'sec-deeper-clean',
       birds: 'sec-essentials',
-      repair: 'sec-commercial',
     };
     scrollOrNavigateSection(map[tab]);
   };
@@ -456,13 +436,6 @@ export default function App() {
   const handleConfirmBooking = (booking: ConfirmedBooking) => {
     setBookings((prev) => [booking, ...prev]);
     setCart([]);
-  };
-
-  const replayIntro = (nextLoc?: LocationOption) => {
-    if (nextLoc) setLocation(nextLoc);
-    navigate({ view: 'home' });
-    setSplashKey((k) => k + 1);
-    setShowSplash(true);
   };
 
   const handleQuickSearch = (term: string) => {
@@ -496,16 +469,6 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-white text-[#0F0F0F]">
-      {/* Opening Urban Company-style Splash Animation (only on fresh load or replay) */}
-      {showSplash && (
-        <GlowzaSplash
-          key={splashKey}
-          location={location}
-          headerPinRef={headerPinRef}
-          onComplete={() => setShowSplash(false)}
-        />
-      )}
-
       {/* Persistent Minimalist Header across all pages */}
       <Header
         location={location}
@@ -513,7 +476,6 @@ export default function App() {
         cartCount={totalCartItems}
         bookingsCount={bookings.length}
         searchQuery={searchQuery}
-        headerPinRef={headerPinRef}
         onSearchChange={(val) => {
           setSearchQuery(val);
           if (route.view !== 'home' && val.trim().length > 0) {
@@ -574,7 +536,6 @@ export default function App() {
               showToast(`Service area set to ${loc.area}, ${loc.city}`);
               navigate({ view: 'home' });
             }}
-            onReplayWithLocation={(loc) => replayIntro(loc)}
           />
         ) : route.view === 'story' && activeStory ? (
           <StoryPage
@@ -618,7 +579,7 @@ export default function App() {
                     </div>
                   ) : (
                     <p className="text-[14px] text-[#555]">
-                      Try searching for “DM wash”, “hard water”, “pigeon net”, “thermal”, or “AMC”.
+                      Try searching for “DM wash”, “hard water”, “pigeon net”, or “AMC”.
                     </p>
                   )}
                 </div>
@@ -650,7 +611,7 @@ export default function App() {
               <h2 className="mb-5 text-[22px] font-extrabold tracking-tight text-[#0F0F0F] sm:text-[26px]">
                 New and noteworthy
               </h2>
-              <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+              <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
                 {NEW_AND_NOTEWORTHY.map((tile) => (
                   <button
                     key={tile.title}
@@ -668,11 +629,9 @@ export default function App() {
                       {tile.badge && (
                         <span
                           className={`absolute left-2 top-2 rounded-md px-2 py-0.5 text-[10px] font-extrabold shadow-sm ${
-                            tile.tone === 'red'
-                              ? 'bg-[#B42318] text-white'
-                              : tile.tone === 'green'
-                                ? 'bg-[#1AB53A] text-white'
-                                : 'bg-[#FFEC00] text-[#0F0F0F]'
+                            tile.tone === 'green'
+                              ? 'bg-[#1AB53A] text-white'
+                              : 'bg-[#FFEC00] text-[#0F0F0F]'
                           }`}
                         >
                           {tile.badge}
@@ -761,21 +720,11 @@ export default function App() {
 
             <div className="h-2.5 bg-[#F5F5F4]" />
 
-            {/* Section 5: For a deeper clean */}
-            <div id="sec-deeper-clean" className="scroll-mt-24">
-              <PromoCarousel
-                title="For a deeper clean"
-                subtitle="Go beyond water with anti-dust sealants & electrical diagnostics"
-                banners={DEEPER_CLEAN_BANNERS}
-                onBannerClick={handleBannerClick}
-              />
-            </div>
-
-            {/* Section 6: Solar care essentials */}
+            {/* Section 5: Solar care essentials */}
             <ServiceShelf
               id="sec-essentials"
               title="Solar care essentials"
-              subtitle="Routine residential washes, descaling, bird protection & audits"
+              subtitle="Routine residential washes, descaling, bird protection & DIY kits"
               services={essentials}
               seeAllLabel="See all"
               onSeeAll={() => scrollOrNavigateSection('sec-most-booked')}
@@ -808,7 +757,7 @@ export default function App() {
                     Set it once. Peak power all year long.
                   </h2>
                   <p className="mt-3 max-w-[460px] text-[14.5px] leading-relaxed text-white/75">
-                    12 scheduled zero-TDS DM-water visits, 2 infrared thermal audits, and priority 24-hour dispatch — locked with zero summer surge pricing.
+                    12 scheduled zero-TDS DM-water visits, automatic morning slot reminders, and priority 24-hour dispatch — locked with zero summer surge pricing.
                   </p>
 
                   <div className="mt-6 flex flex-wrap items-center gap-4">
@@ -849,7 +798,7 @@ export default function App() {
                   Solar panel cleaning services at your doorstep in {location.city}
                 </h2>
                 <p className="mt-2.5 text-[14px] leading-relaxed text-[#545454]">
-                  Dust, industrial soot, pollen, and bird droppings across North India routinely slash rooftop solar generation by 12% to 22% every month. Glowza brings trained, harness-certified technicians, mobile zero-TDS de-mineralized water tanks, soft non-abrasive rotary brushes, and infrared thermal cameras straight to {location.area} and nearby localities — helping your panels stay spotless and deliver maximum bill savings year-round.
+                  Dust, industrial soot, pollen, and bird droppings across North India routinely slash rooftop solar generation by 12% to 22% every month. Glowza brings trained, harness-certified technicians, mobile zero-TDS de-mineralized water tanks, soft non-abrasive rotary brushes, and non-drill pigeon netting straight to {location.area} and nearby localities — helping your panels stay spotless and deliver maximum bill savings year-round.
                 </p>
               </div>
 
@@ -868,21 +817,15 @@ export default function App() {
                           ? 'hard'
                           : pill.toLowerCase().includes('amc')
                             ? 'amc'
-                            : pill.toLowerCase().includes('nano')
-                              ? 'nano'
-                              : pill.toLowerCase().includes('thermal')
-                                ? 'thermal'
-                                : pill.toLowerCase().includes('inverter')
-                                  ? 'inverter'
-                                  : pill.toLowerCase().includes('factory')
-                                    ? 'factory'
-                                    : pill.toLowerCase().includes('society')
-                                      ? 'society'
-                                      : pill.toLowerCase().includes('robotic')
-                                        ? 'robotic'
-                                        : pill.toLowerCase().includes('kit')
-                                          ? 'kit'
-                                          : 'wash';
+                            : pill.toLowerCase().includes('factory')
+                              ? 'factory'
+                              : pill.toLowerCase().includes('society')
+                                ? 'society'
+                                : pill.toLowerCase().includes('robotic')
+                                  ? 'robotic'
+                                  : pill.toLowerCase().includes('kit')
+                                    ? 'kit'
+                                    : 'wash';
                       handleQuickSearch(keyword);
                     }}
                     className="rounded-lg bg-[#F5F5F4] px-3.5 py-2 text-[12.5px] font-semibold text-[#333] transition hover:bg-[#FFEC00] hover:text-[#0F0F0F]"
@@ -898,7 +841,6 @@ export default function App() {
 
       <Footer
         location={location}
-        onReplayIntro={() => replayIntro()}
         onOpenLocation={() => navigate({ view: 'location' })}
         onQuickSearch={handleQuickSearch}
       />

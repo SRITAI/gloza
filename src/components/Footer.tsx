@@ -1,16 +1,14 @@
-import { Mail, MapPin, Phone, Play, RotateCcw } from 'lucide-react';
+import { Mail, MapPin, Phone, Play } from 'lucide-react';
 import type { LocationOption } from '../types';
 
 interface FooterProps {
   location: LocationOption;
-  onReplayIntro: () => void;
   onOpenLocation: () => void;
   onQuickSearch: (term: string) => void;
 }
 
 export function Footer({
   location,
-  onReplayIntro,
   onOpenLocation,
   onQuickSearch,
 }: FooterProps) {
@@ -35,14 +33,6 @@ export function Footer({
               <MapPin className="h-3.5 w-3.5" />
               {location.area}, {location.city}
             </button>
-            <button
-              type="button"
-              onClick={onReplayIntro}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#0F0F0F] bg-[#0F0F0F] px-3.5 py-2 text-[12.5px] font-bold text-[#FFEC00] transition hover:bg-[#FFEC00] hover:text-[#0F0F0F]"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              Replay intro animation
-            </button>
           </div>
         </div>
 
@@ -53,7 +43,7 @@ export function Footer({
               <li><button type="button" onClick={() => onQuickSearch('AMC')} className="hover:text-[#0F0F0F]">About Glowza</button></li>
               <li><button type="button" onClick={() => onQuickSearch('wash')} className="hover:text-[#0F0F0F]">Our DM-Water SOP</button></li>
               <li><button type="button" onClick={() => onQuickSearch('commercial')} className="hover:text-[#0F0F0F]">Safety &amp; Insurance</button></li>
-              <li><button type="button" onClick={() => onQuickSearch('thermal')} className="hover:text-[#0F0F0F]">Terms &amp; Privacy</button></li>
+              <li><button type="button" onClick={() => onQuickSearch('hard water')} className="hover:text-[#0F0F0F]">Terms &amp; Privacy</button></li>
             </ul>
           </div>
 
@@ -63,7 +53,7 @@ export function Footer({
               <li><button type="button" onClick={() => onQuickSearch('wash')} className="hover:text-[#0F0F0F]">Rooftop Panel Wash</button></li>
               <li><button type="button" onClick={() => onQuickSearch('hard water')} className="hover:text-[#0F0F0F]">Hard-Water Descaling</button></li>
               <li><button type="button" onClick={() => onQuickSearch('pigeon')} className="hover:text-[#0F0F0F]">Pigeon Netting</button></li>
-              <li><button type="button" onClick={() => onQuickSearch('nano')} className="hover:text-[#0F0F0F]">Anti-Dust Nano Coat</button></li>
+              <li><button type="button" onClick={() => onQuickSearch('robotic')} className="hover:text-[#0F0F0F]">Rotary Brush Clean</button></li>
             </ul>
           </div>
 
@@ -72,7 +62,7 @@ export function Footer({
             <ul className="mt-3 space-y-2 text-[13.5px] text-[#545454]">
               <li><button type="button" onClick={() => onQuickSearch('factory')} className="hover:text-[#0F0F0F]">Factory &amp; Warehouse Care</button></li>
               <li><button type="button" onClick={() => onQuickSearch('society')} className="hover:text-[#0F0F0F]">Housing Society Plans</button></li>
-              <li><button type="button" onClick={() => onQuickSearch('thermal')} className="hover:text-[#0F0F0F]">Thermal IR Audits</button></li>
+              <li><button type="button" onClick={() => onQuickSearch('kit')} className="hover:text-[#0F0F0F]">DM Water Care Kit</button></li>
               <li><button type="button" onClick={() => onQuickSearch('AMC')} className="hover:text-[#0F0F0F]">Annual AMC Contracts</button></li>
             </ul>
           </div>
@@ -124,7 +114,7 @@ export function Footer({
                   key={s.label}
                   type="button"
                   aria-label={s.label}
-                  onClick={onReplayIntro}
+                  onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
                   className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#DCDCD8] bg-white text-[#0F0F0F] transition hover:border-[#0F0F0F] hover:bg-[#FFEC00]"
                 >
                   {s.icon}

@@ -10,11 +10,10 @@ import {
   ShieldCheck,
   Sparkles,
   Sun,
-  ThermometerSun,
-  Zap,
 } from 'lucide-react';
 import type { CategoryTile, LocationOption, PromoBanner } from '../types';
 import { SMART_ADDONS } from '../data/glowzaData';
+import { KanpurHeroIllustration } from './KanpurHeroIllustration';
 
 interface HeroProps {
   location: LocationOption;
@@ -31,8 +30,6 @@ const ICONS: Record<CategoryTile['iconKey'], React.ReactNode> = {
   hardwater: <Droplets className="h-6 w-6 text-[#0F0F0F]" />,
   birds: <Bird className="h-6 w-6 text-[#0F0F0F]" />,
   amc: <ShieldCheck className="h-6 w-6 text-[#0F0F0F]" />,
-  thermal: <ThermometerSun className="h-6 w-6 text-[#0F0F0F]" />,
-  inverter: <Zap className="h-6 w-6 text-[#0F0F0F]" />,
   robotic: <Cpu className="h-6 w-6 text-[#0F0F0F]" />,
 };
 
@@ -64,6 +61,10 @@ export function Hero({
 
   return (
     <section className="hero-solar-backdrop border-b border-[#F2F2F2]">
+      {/* Original 100% Vector Animated KANPUR NAGAR Hero (zero cut edges, live scrubbing motion!) */}
+      <KanpurHeroIllustration />
+
+      {/* Interactive Service Grid & Promo Showcase */}
       <div className="mx-auto w-full px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-10 xl:px-10">
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8">
           {/* LEFT PANEL: Urban Company Signature White Category Card */}
@@ -84,8 +85,8 @@ export function Hero({
               What does your solar system need?
             </p>
 
-            {/* 4x2 Category Grid */}
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {/* 3x2 Category Grid */}
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               {categories.map((tile) => (
                 <button
                   key={tile.id}
@@ -126,7 +127,7 @@ export function Hero({
                   Longer shine, higher yield
                 </span>
               </div>
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-2 gap-3">
                 {SMART_ADDONS.map((addon) => (
                   <button
                     key={addon.id}
@@ -136,11 +137,7 @@ export function Hero({
                   >
                     {addon.badge && (
                       <span
-                        className={`absolute left-2 top-2 z-10 rounded-full px-1.5 py-0.5 text-[9.5px] font-bold leading-none ${
-                          addon.badgeTone === 'green'
-                            ? 'bg-[#1AB53A] text-white'
-                            : 'bg-[#B42318] text-white'
-                        }`}
+                        className="absolute left-2 top-2 z-10 rounded-full bg-[#B42318] px-1.5 py-0.5 text-[9.5px] font-bold leading-none text-white"
                       >
                         {addon.badge}
                       </span>

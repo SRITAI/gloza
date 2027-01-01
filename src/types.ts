@@ -1,4 +1,4 @@
-export type DockTab = 'home' | 'wash' | 'amc' | 'coatings' | 'birds' | 'repair';
+export type DockTab = 'home' | 'wash' | 'amc' | 'birds';
 
 export interface LocationOption {
   id: string;
@@ -24,7 +24,7 @@ export interface ServiceVariant {
 export interface ServiceItem {
   id: string;
   title: string;
-  category: 'wash' | 'amc' | 'coatings' | 'birds' | 'repair' | 'commercial';
+  category: 'wash' | 'amc' | 'birds' | 'commercial';
   sectionTags: ('most-booked' | 'essentials' | 'commercial' | 'addon')[];
   image: string;
   rating: number;
@@ -59,8 +59,6 @@ export interface CategoryTile {
     | 'hardwater'
     | 'birds'
     | 'amc'
-    | 'thermal'
-    | 'inverter'
     | 'robotic';
   etaPill?: string;
   pillTone?: 'green' | 'yellow' | 'red';
