@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Bird, Droplets, Home, ShieldCheck, Sparkles, Wrench } from 'lucide-react';
 import type { DockTab } from '../types';
 
@@ -22,24 +23,52 @@ const DOCK_ITEMS: {
 ];
 
 export function BottomDock({ activeTab, isDark = false, onSelectTab }: BottomDockProps) {
+  const [vvBottomOffset, setVvBottomOffset] = useState(0);
+
+  // Keep dock lifted cleanly above dynamic mobile browser toolbars / keyboards / WebView chrome
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!vv) return;
+
+    const updateOffset = () => {
+      const hiddenBottom = Math.max(
+        0,
+        Math.round(window.innerHeight - (vv.offsetTop + vv.height)),
+      );
+      setVvBottomOffset(hiddenBottom);
+    };
+
+    updateOffset();
+    vv.addEventListener('resize', updateOffset);
+    vv.addEventListener('scroll', updateOffset);
+    window.addEventListener('resize', updateOffset);
+    return () => {
+      vv.removeEventListener('resize', updateOffset);
+      vv.removeEventListener('scroll', updateOffset);
+      window.removeEventListener('resize', updateOffset);
+    };
+  }, []);
+
   const activeIdx = Math.max(
     0,
     DOCK_ITEMS.findIndex((it) => it.id === activeTab),
   );
 
   return (
-    /* Outer full-width anchor avoids transform-based fixed clipping on mobile WebViews & gesture bars */
     <div
-      className="pointer-events-none fixed inset-x-0 z-40 flex justify-center px-3 sm:px-4"
-      style={{
-        bottom: 'max(22px, calc(env(safe-area-inset-bottom, 0px) + 16px))',
-      }}
+      className="gz-dock-anchor pointer-events-none fixed inset-x-0 z-40 flex justify-center px-3 sm:px-4"
+      style={
+        vvBottomOffset > 0
+          ? { transform: `translate3d(0, -${vvBottomOffset}px, 0)` }
+          : undefined
+      }
     >
       <nav
         aria-label="Quick category navigation"
         className={`pointer-events-auto relative w-full max-w-[548px] rounded-full p-1 transition-colors duration-300 sm:p-1.5 ${
           isDark ? 'gz-glass-dock-dark' : 'gz-glass-dock'
         }`}
+        style={{ transform: 'translateZ(0)' }}
       >
         {/* Specular glass reflection layer clipped cleanly inside its own pill */}
         <div
@@ -68,7 +97,7 @@ export function BottomDock({ activeTab, isDark = false, onSelectTab }: BottomDoc
                 key={item.id}
                 type="button"
                 onClick={() => onSelectTab(item.id)}
-                className={`relative z-10 flex min-w-0 w-full flex-col items-center justify-center gap-0.5 rounded-full py-1.5 transition-colors duration-200 sm:py-2 ${
+                className={`relative z-10 flex w-full min-w-0 flex-col items-center justify-center gap-0.5 rounded-full py-1.5 transition-colors duration-200 sm:py-2 ${
                   active
                     ? isDark
                       ? 'text-[#0F0F0F]'

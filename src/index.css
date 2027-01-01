@@ -247,6 +247,11 @@
 }
 
 /* Liquid Glass Floating Dock */
+.gz-dock-anchor {
+  bottom: 22px;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 22px);
+}
+
 .gz-glass-dock {
   background: linear-gradient(
     180deg,

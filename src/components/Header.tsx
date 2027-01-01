@@ -259,27 +259,8 @@ export function Header({
           </div>
         </div>
 
-        {/* Mobile Secondary Row: Location + Search */}
-        <div className={`pb-3 md:hidden ${scrolled ? 'pt-0' : ''}`}>
-          {!scrolled && (
-            <button
-              type="button"
-              onClick={onOpenLocation}
-              className="mb-2 flex w-full items-center justify-between rounded-xl bg-[#F7F7F5] px-3 py-1.5 text-left"
-            >
-              <div className="flex min-w-0 items-center gap-1.5">
-                <MapPin className="h-3.5 w-3.5 shrink-0 text-[#0F0F0F]" />
-                <span className="truncate text-[12.5px] font-semibold text-[#0F0F0F]">
-                  {location.area}, {location.city}
-                </span>
-                <ChevronDown className="h-3.5 w-3.5 shrink-0 text-[#666]" />
-              </div>
-              <span className="ml-2 inline-flex shrink-0 items-center gap-1 text-[11px] font-bold text-[#1AB53A]">
-                <span className="gz-eta-dot h-1.5 w-1.5 rounded-full bg-[#1AB53A]" />
-                {location.slotLabel}
-              </span>
-            </button>
-          )}
+        {/* Mobile Secondary Row: Search + compact inline location trigger (consistent height, zero scroll jump) */}
+        <div className="pb-3 md:hidden">
           <div className="flex items-center gap-2 rounded-full border border-[#E2E2E2] bg-[#FAFAFA] px-3.5 py-2">
             <Search className="h-4 w-4 shrink-0 text-[#666]" />
             <input
@@ -287,9 +268,9 @@ export function Header({
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder="Search panel wash, bird net, AMC..."
-              className="w-full bg-transparent text-[13.5px] font-medium text-[#0F0F0F] placeholder:text-[#757575] focus:outline-none"
+              className="w-full min-w-0 bg-transparent text-[13.5px] font-medium text-[#0F0F0F] placeholder:text-[#757575] focus:outline-none"
             />
-            {searchQuery && (
+            {searchQuery ? (
               <button
                 type="button"
                 onClick={() => onSearchChange('')}
@@ -297,6 +278,16 @@ export function Header({
                 aria-label="Clear search"
               >
                 <X className="h-3.5 w-3.5" />
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={onOpenLocation}
+                className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[11px] font-bold text-[#0F0F0F] shadow-sm ring-1 ring-[#E4E4E0]"
+                aria-label="Change locality"
+              >
+                <MapPin className="h-3 w-3 text-[#1AB53A]" />
+                <span className="max-w-[82px] truncate">{location.area}</span>
               </button>
             )}
           </div>
